@@ -153,9 +153,18 @@ header{position:sticky;top:0;z-index:40;background:var(--y);border-bottom:2px so
 .chip i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25);flex:none}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.cupw{position:sticky;top:96px;background:var(--y);border:2px solid var(--ink);border-radius:28px;padding:18px 10px 10px;text-align:center}
-.cupw svg{width:100%;max-width:260px;height:auto}
-.cupw .nm{font:800 17px var(--d);margin:6px 0 4px}
+.cupw{position:sticky;top:96px;background:linear-gradient(180deg,#fbfaf8 0,#efece6 70%,#e6d9c3 70%,#efe3cf 100%);border:2px solid var(--ink);border-radius:28px;padding:18px 12px 16px;text-align:center;transition:background .8s;overflow:hidden}
+.cupw svg{width:100%;max-width:280px;height:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:visible}
+.cupw svg:active{cursor:grabbing}
+.cupw .nm{font:800 18px var(--d);margin:4px 0 2px;min-height:26px}
+.cupw .nm.ok::after{content:attr(data-ok);display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--y);font:800 11px var(--b);vertical-align:middle;animation:okp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes okp{from{transform:scale(.3);opacity:0}}
+.morec{margin:14px 0 0;font-weight:700}.morec a{color:var(--ink)}
+.cupw .siph{font-size:12.5px;color:var(--mut);margin:2px 0 10px}
+.shb{width:100%;justify-content:center}
+.shm{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.shm.on{display:flex}
+.shm a,.shm button{padding:8px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:700 13px var(--b);text-decoration:none;color:var(--ink);cursor:pointer}
+.shm .wa{background:#25D366;color:#fff;border-color:#25D366}.shm .tg{background:#229ED9;color:#fff;border-color:#229ED9}.shm .vb{background:#7360F2;color:#fff;border-color:#7360F2}
 .tp{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .out{background:var(--cream);border:2px solid var(--ink);border-radius:24px;padding:22px}
@@ -172,7 +181,7 @@ header{position:sticky;top:0;z-index:40;background:var(--y);border-bottom:2px so
  <h2>Հավաքիր քո Bubble Tea-ն</h2><p class="sub">Ընտրեք հիմքը, համը և հավելումները։ Կտեսնեք ըմպելիքը, բաղադրատոմսը և ինչ պետք է պատվիրել։ Մեկ սեղմումով ամբողջը կավելանա Ձեր հայտին։</p>
  <div class="bx">
   <div id="ctl"></div>
-  <div class="cupw"><svg id="cup" viewBox="0 -40 240 390" role="img" aria-label="Bubble Tea"></svg><div class="nm" id="dn"></div></div>
+  <div class="cupw"><svg id="cup" viewBox="0 -40 240 390" role="img" aria-label="Bubble Tea"></svg><div class="nm" id="dn"></div><p class="siph" id="sipH"></p><button type="button" class="btn p shb" id="shb"></button><div class="shm" id="shm"></div></div>
   <div class="out" id="out"></div>
  </div>
 </div></section>
@@ -306,7 +315,7 @@ footer a{color:var(--y)}
 
 <script>
 {
-const D={"B": {"bases": [{"k": "milk", "ico": "milk", "hy": "Կաթնային թեյ", "ru": "Молочный чай", "en": "Milk tea", "flavors": [{"c": "5012", "col": "#c99b6d", "hy": "Օրիգինալ", "ru": "Классический", "en": "Original"}, {"c": "5010", "col": "#b89ae0", "hy": "Տարո", "ru": "Таро", "en": "Taro"}, {"c": "5011", "col": "#9cc76e", "hy": "Մաչա", "ru": "Матча", "en": "Matcha"}, {"c": "5014", "col": "#ffa14f", "hy": "Թայական", "ru": "Тайский", "en": "Thai"}, {"c": "5013", "col": "#8a5a3c", "hy": "Շոկոլադ", "ru": "Шоколад", "en": "Chocolate"}, {"c": "5018", "col": "#d49a5c", "hy": "Տապակած կաթ", "ru": "Топлёное молоко", "en": "Roasted milk"}]}, {"k": "fruit", "ico": "fruit", "hy": "Մրգային թեյ", "ru": "Фруктовый чай", "en": "Fruit tea", "flavors": [{"c": "4012", "col": "#ffb21a", "hy": "Մանգո", "ru": "Манго", "en": "Mango"}, {"c": "4013", "col": "#a2479f", "hy": "Մարակույա", "ru": "Маракуйя", "en": "Passion Fruit"}, {"c": "4011", "col": "#ff9c2a", "hy": "Մանգո-Մարակույա", "ru": "Манго-маракуйя", "en": "Mango Passion Fruit"}, {"c": "4014", "col": "#ffab8c", "hy": "Դեղձ", "ru": "Персик", "en": "Peach"}, {"c": "4015", "col": "#ffd640", "hy": "Արքայախնձոր", "ru": "Ананас", "en": "Pineapple"}, {"c": "4020", "col": "#ff8c24", "hy": "Նարինջ", "ru": "Апельсин", "en": "Orange"}, {"c": "4021", "col": "#e8d66c", "hy": "Սեխ", "ru": "Дыня", "en": "Melon"}]}, {"k": "matcha", "ico": "leaf", "hy": "Մաչա լատե", "ru": "Матча латте", "en": "Matcha latte", "flavors": [{"c": "2012", "col": "#6ea33d", "hy": "Կանաչ մաչա", "ru": "Зелёная матча", "en": "Green Matcha"}, {"c": "2010", "col": "#3b7be0", "hy": "Կապույտ մաչա", "ru": "Голубая матча", "en": "Blue Matcha"}, {"c": "2013", "col": "#e5148a", "hy": "Վարդագույն պիտայա", "ru": "Розовая питайя", "en": "Pink Pitaya"}]}], "tops": [{"c": "1002", "col": "#2a160c", "t": "pearl", "hy": "Տապիոկա", "ru": "Тапиока", "en": "Tapioca Pearls"}, {"c": "1032", "col": "#ffb000", "t": "pop", "hy": "Ջուս բոլս Մանգո", "ru": "Шарики Манго", "en": "Popping Boba Mango"}, {"c": "1037", "col": "#ff3d5a", "t": "pop", "hy": "Ջուս բոլս Ելակ", "ru": "Шарики Клубника", "en": "Popping Boba Strawberry"}, {"c": "1039", "col": "#8a3f9e", "t": "pop", "hy": "Ջուս բոլս Մարակույա", "ru": "Шарики Маракуйя", "en": "Popping Boba Passion Fruit"}, {"c": "1042", "col": "#f5b8c4", "t": "pop", "hy": "Ջուս բոլս Լիչի", "ru": "Шарики Личи", "en": "Popping Boba Lychee"}, {"c": "1038", "col": "#7cc242", "t": "pop", "hy": "Ջուս բոլս Կիվի", "ru": "Шарики Киви", "en": "Popping Boba Kiwi"}, {"c": "1031", "col": "#f1ead8", "t": "jelly", "hy": "Կոկոսի ժելե", "ru": "Кокосовое желе", "en": "Coconut Jelly"}, {"c": "1030", "col": "#ff3d6e", "t": "rainbow", "hy": "Եռագույն ժելե", "ru": "Радужное желе", "en": "Rainbow Jelly"}], "foam_off": {"c": "5009", "hy": "Cheese Foam գլխարկ", "ru": "Шапка Cheese Foam", "en": "Cheese Foam cap"}, "foam": null, "tea": {"c": "2008", "hy": "Ժասմին կանաչ թեյ", "ru": "Жасминовый зелёный чай", "en": "Jasmine Green Tea"}}, "T": {"pn": {"milk": "կաթնային թեյի փոշի «{x}»", "fruit": "կոնցենտրատ «{x}»", "matcha": "«{x}» փոշի"}, "st1": "1 · Հիմք", "st2": "2 · Համ", "st3": "3 · Հավելումներ (մինչև 2)", "st4": "4 · Գլխարկ", "foam_no": "Առանց", "yours": "Ձեր ըմպելիքը", "need": "Ինչ է պետք", "recipe": "Բաղադրատոմս (1 բաժակ՝ 500 մլ)", "add": "Ավելացնել հայտին կատալոգում", "ask": "Հարցնել WhatsApp-ով", "rnd": "Պատահական ըմպելիք", "r_milk": ["Լուծեք {f} 40 գ 60 մլ տաք ջրում", "Ավելացրեք 150 մլ սառը կաթ և սառույց", "Բաժակի հատակին դրեք {t} 60 գ", "Թափահարեք շեյքերում և լցրեք"], "r_fruit": ["Եփեք {tea} 250 մլ և սառեցրեք", "Ավելացրեք {f} 40 մլ և սառույց", "Բաժակի հատակին դրեք {t} 60 գ", "Թափահարեք շեյքերում և լցրեք"], "r_matcha": ["Հարեք {f} 3 գ 40 մլ տաք ջրով", "Բաժակում դրեք {t} 60 գ և սառույց", "Լցրեք 200 մլ սառը կաթ", "Վերևից դանդաղ լցրեք մաչան՝ շերտերի համար"], "r_foam": "Վերևում՝ {foam} 30 գ, հարած 60 մլ կաթով", "none_top": "առանց հավելման", "msg": "Բարև, ուզում եմ պատվիրել ըմպելիքի հումքը՝"}, "L": "hy", "CAT": "https://catalog.bobashoparm.com", "WA": "37444484421", "PRE": "", "OF": [{"c": "1002", "n": "Տապիոկա", "l": "Դասական Bubble Tea-ի սիրտը"}, {"c": "4014", "n": "Կոնցենտրատ Դեղձ", "l": "Թանձր, քաղցր, խնայողական"}, {"c": "1038", "n": "Ջուս բոլս Կիվի", "l": "Պայթող թարմություն"}, {"c": "5011", "n": "Մաչա կաթնային թեյ", "l": "Պատրաստ փոշի՝ 40 գ բաժակին"}, {"c": "1032", "n": "Ջուս բոլս Մանգո", "l": "Ամենապահանջվածը"}, {"c": "2010", "n": "Կապույտ մաչա", "l": "Wow-գույն Ձեր մենյուում"}]};const {B,T,L,CAT,WA}=D;
+const D={"B": {"bases": [{"k": "milk", "ico": "milk", "hy": "Կաթնային թեյ", "ru": "Молочный чай", "en": "Milk tea", "flavors": [{"c": "5012", "col": "#c99b6d", "hy": "Օրիգինալ", "ru": "Классический", "en": "Original"}, {"c": "5010", "col": "#b89ae0", "hy": "Տարո", "ru": "Таро", "en": "Taro"}, {"c": "5011", "col": "#9cc76e", "hy": "Մաչա", "ru": "Матча", "en": "Matcha"}, {"c": "5014", "col": "#ffa14f", "hy": "Թայական", "ru": "Тайский", "en": "Thai"}, {"c": "5013", "col": "#8a5a3c", "hy": "Շոկոլադ", "ru": "Шоколад", "en": "Chocolate"}, {"c": "5018", "col": "#d49a5c", "hy": "Տապակած կաթ", "ru": "Топлёное молоко", "en": "Roasted milk"}]}, {"k": "fruit", "ico": "fruit", "hy": "Մրգային թեյ", "ru": "Фруктовый чай", "en": "Fruit tea", "flavors": [{"c": "4012", "col": "#ffb21a", "hy": "Մանգո", "ru": "Манго", "en": "Mango"}, {"c": "4013", "col": "#a2479f", "hy": "Մարակույա", "ru": "Маракуйя", "en": "Passion Fruit"}, {"c": "4011", "col": "#ff9c2a", "hy": "Մանգո-Մարակույա", "ru": "Манго-маракуйя", "en": "Mango Passion Fruit"}, {"c": "4014", "col": "#ffab8c", "hy": "Դեղձ", "ru": "Персик", "en": "Peach"}, {"c": "4015", "col": "#ffd640", "hy": "Արքայախնձոր", "ru": "Ананас", "en": "Pineapple"}, {"c": "4020", "col": "#ff8c24", "hy": "Նարինջ", "ru": "Апельсин", "en": "Orange"}, {"c": "4021", "col": "#e8d66c", "hy": "Սեխ", "ru": "Дыня", "en": "Melon"}]}, {"k": "matcha", "ico": "leaf", "hy": "Մաչա լատե", "ru": "Матча латте", "en": "Matcha latte", "flavors": [{"c": "2012", "col": "#6ea33d", "hy": "Կանաչ մաչա", "ru": "Зелёная матча", "en": "Green Matcha"}, {"c": "2010", "col": "#3b7be0", "hy": "Կապույտ մաչա", "ru": "Голубая матча", "en": "Blue Matcha"}, {"c": "2013", "col": "#e5148a", "hy": "Վարդագույն պիտայա", "ru": "Розовая питайя", "en": "Pink Pitaya"}]}], "tops": [{"c": "1002", "col": "#2a160c", "t": "pearl", "hy": "Տապիոկա", "ru": "Тапиока", "en": "Tapioca Pearls"}, {"c": "1032", "col": "#ffb000", "t": "pop", "hy": "Ջուս բոլս Մանգո", "ru": "Шарики Манго", "en": "Popping Boba Mango"}, {"c": "1037", "col": "#ff3d5a", "t": "pop", "hy": "Ջուս բոլս Ելակ", "ru": "Шарики Клубника", "en": "Popping Boba Strawberry"}, {"c": "1039", "col": "#8a3f9e", "t": "pop", "hy": "Ջուս բոլս Մարակույա", "ru": "Шарики Маракуйя", "en": "Popping Boba Passion Fruit"}, {"c": "1042", "col": "#f5b8c4", "t": "pop", "hy": "Ջուս բոլս Լիչի", "ru": "Шарики Личи", "en": "Popping Boba Lychee"}, {"c": "1038", "col": "#7cc242", "t": "pop", "hy": "Ջուս բոլս Կիվի", "ru": "Шарики Киви", "en": "Popping Boba Kiwi"}, {"c": "1031", "col": "#f1ead8", "t": "jelly", "hy": "Կոկոսի ժելե", "ru": "Кокосовое желе", "en": "Coconut Jelly"}, {"c": "1030", "col": "#ff3d6e", "t": "rainbow", "hy": "Եռագույն ժելե", "ru": "Радужное желе", "en": "Rainbow Jelly"}], "foam_off": {"c": "5009", "hy": "Cheese Foam գլխարկ", "ru": "Шапка Cheese Foam", "en": "Cheese Foam cap"}, "foam": {"c": "5009", "hy": "Պանրային հավելում", "ru": "Сырная пенка", "en": "Cheese foam"}, "tea": {"c": "2008", "hy": "Ժասմին կանաչ թեյ", "ru": "Жасминовый зелёный чай", "en": "Jasmine Green Tea"}}, "T": {"pn": {"milk": "կաթնային թեյի փոշի «{x}»", "fruit": "կոնցենտրատ «{x}»", "matcha": "«{x}» փոշի"}, "st1": "1 · Հիմք", "st2": "2 · Համ", "st3": "3 · Հավելումներ (մինչև 2)", "st4": "4 · Գլխարկ", "foam_no": "Առանց", "yours": "Ձեր ըմպելիքը", "need": "Ինչ է պետք", "recipe": "Բաղադրատոմս (1 բաժակ՝ 500 մլ)", "add": "Ավելացնել հայտին կատալոգում", "ask": "Հարցնել WhatsApp-ով", "rnd": "Պատահական ըմպելիք", "r_milk": ["Լուծեք {f} 40 գ 80 մլ տաք թեյի կամ ջրի մեջ", "Ավելացրեք 150 մլ սառը կաթ և 20–30 մլ շաքարի օշարակ", "Բաժակի հատակին դրեք {t} 80 գ և 100–150 գ սառույց", "Թափահարեք շեյքերում և լցրեք բաժակի մեջ"], "r_fruit": ["Եփեք {tea} 250–300 մլ և սառեցրեք", "Ավելացրեք {f} 30 մլ և 30–40 մլ շաքարի օշարակ", "Բաժակի հատակին դրեք {t} 80 գ և 150 գ սառույց", "Թափահարեք շեյքերում և լցրեք"], "r_matcha": ["Հարեք {f} 2–3 գ 50 մլ 80°C ջրով մինչև փրփուր", "Բաժակում դրեք {t} 80 գ և 150 գ սառույց", "Լցրեք 200 մլ սառը կաթ և 20–40 մլ շաքարի օշարակ", "Վերևից դանդաղ լցրեք մաչան՝ շերտերի համար"], "r_foam": "Վերևում՝ {foam} 30 գ, հարած 60 մլ կաթով (պանրային գլխարկ)", "none_top": "առանց հավելման", "msg": "Բարև, ուզում եմ պատվիրել ըմպելիքի հումքը՝"}, "L": "hy", "CAT": "https://catalog.bobashoparm.com", "WA": "37444484421", "PRE": "", "OF": [{"c": "1002", "n": "Տապիոկա", "l": "Դասական Bubble Tea-ի սիրտը"}, {"c": "4014", "n": "Կոնցենտրատ Դեղձ", "l": "Թանձր, քաղցր, խնայողական"}, {"c": "1038", "n": "Ջուս բոլս Կիվի", "l": "Պայթող թարմություն"}, {"c": "5011", "n": "Մաչա կաթնային թեյ", "l": "Պատրաստ փոշի՝ 40 գ բաժակին"}, {"c": "1032", "n": "Ջուս բոլս Մանգո", "l": "Ամենապահանջվածը"}, {"c": "2010", "n": "Կապույտ մաչա", "l": "Wow-գույն Ձեր մենյուում"}]};const {B,T,L,CAT,WA}=D;
 const $=s=>document.querySelector(s);
 const nm=o=>o[L];
 const S={b:0,f:0,t:['1002'],fo:false};
@@ -327,48 +336,261 @@ function hx(c){if(c[0]==='#')return c;const m=c.match(/\d+/g);return '#'+m.slice
 function shade(h,a){h=hx(h);const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r+(255-r)*a);g=Math.round(g+(255-g)*a);b=Math.round(b+(255-b)*a);return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function dark(h,a){h=hx(h);const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;return `rgb(${Math.round(r*(1-a))},${Math.round(g*(1-a))},${Math.round(b*(1-a))})`}
 function rnd(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
-function cup(){
+const I18={
+ hy:{sip:'Սեղմեք ու պահեք բաժակը՝ մի կում արեք',ready:'Պատրաստ է',share:'Կիսվել ընկերոջ հետ',img:'Պահել նկարը',copy:'Պատճենել հղումը',copied:'Հղումը պատճենված է',stxt:'Տես՝ ինչ ըմպելիք եմ հավաքել Boba Shop-ում. {n}։ Հավաքիր քոնը այստեղ՝',mk:'Իմ Bubble Tea-ն',ing:'Բաղադրությունը'},
+ ru:{sip:'Нажмите и удерживайте стакан, чтобы сделать глоток',ready:'Готово',share:'Поделиться с другом',img:'Сохранить картинку',copy:'Скопировать ссылку',copied:'Ссылка скопирована',stxt:'Смотри, какой напиток я собрал в Boba Shop: {n}. Собери свой здесь:',mk:'Мой Bubble Tea',ing:'Состав'},
+ en:{sip:'Press and hold the cup to take a sip',ready:'Ready',share:'Share with a friend',img:'Save picture',copy:'Copy link',copied:'Link copied',stxt:'Look what I made at Boba Shop: {n}. Make yours here:',mk:'My Bubble Tea',ing:'Inside'}}[L];
+const NS='http://www.w3.org/2000/svg';
+const T0=58,B0=318,RT=86,RB=62,CX=120,FULL=70;
+const rxAt=y=>RT-(y-T0)/(B0-T0)*(RT-RB);
+const BODY=`M${CX-RT} ${T0} L${CX-RB} ${B0} A${RB} 10 0 0 0 ${CX+RB} ${B0} L${CX+RT} ${T0} Z`;
+const rgb=c=>{c=hx(c);const n=parseInt(c.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const hex=a=>'#'+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('');
+const mixc=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const back=t=>{t=Math.min(1,Math.max(0,t));const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+function palette(){
  const b=B.bases[S.b],f=b.flavors[S.f];
- const T0=58,B0=318,RT=86,RB=62,cx=120,rx=y=>RT-(y-T0)/(B0-T0)*(RT-RB);
- const body=`M${cx-RT} ${T0} C${cx-RT+2} 150 ${cx-RB-6} 260 ${cx-RB} ${B0} A${RB} 10 0 0 0 ${cx+RB} ${B0} C${cx+RB+6} 260 ${cx+RT-2} 150 ${cx+RT} ${T0} Z`;
- const top=S.fo?84:88, base=b.k==='matcha'?'#f4efe6':(b.k==='fruit'?shade(f.col,.12):shade(f.col,.08));
- let defs=`<clipPath id="cc"><path d="${body}"/></clipPath>
- <linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.k==='matcha'?f.col:shade(base,.25)}"/><stop offset="${b.k==='matcha'?.38:1}" stop-color="${b.k==='matcha'?f.col:dark(base,.12)}"/>${b.k==='matcha'?`<stop offset=".6" stop-color="${shade(f.col,.55)}"/><stop offset="1" stop-color="#efe7d8"/>`:''}</linearGradient>
- <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".12" stop-color="#fff" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
- <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="${dark('#ff3d6e',.25)}"/><stop offset=".35" stop-color="#ff6f92"/><stop offset=".6" stop-color="#ff3d6e"/><stop offset="1" stop-color="${dark('#ff3d6e',.35)}"/></linearGradient>
- <radialGradient id="fm" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset="1" stop-color="#e9e6df" stop-opacity=".88"/></radialGradient>
- <linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
- <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>`;
- const tops=S.t.map(c=>B.tops.find(x=>x.c===c));
- tops.forEach((o,i)=>{defs+=`<radialGradient id="tg${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${o.t==='pearl'?'#8a5a3a':shade(o.col,.55)}"/><stop offset=".45" stop-color="${o.col}"/><stop offset="1" stop-color="${dark(o.col,o.t==='pearl'?.5:.3)}"/></radialGradient>`});
- const R=rnd(7+S.b*13+S.f*5+S.t.length*31);
- let tp='';
- if(tops.length){let k=0;for(let row=0;row<4;row++){const y=B0-9-row*13.5,w=rx(y)-12;for(let x=cx-w+R()*6;x<cx+w;x+=15.5+R()*3){const o=tops[k++%tops.length],gi=tops.indexOf(o),yy=y+(R()-.5)*5;
-  if(o.t==='pearl'||o.t==='pop'){const r=o.t==='pearl'?8.2:7.4;tp+=`<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="url(#tg${gi})" opacity="${o.t==='pop'?.93:1}"/><ellipse cx="${(x-2.6).toFixed(1)}" cy="${(yy-3).toFixed(1)}" rx="2.4" ry="1.5" fill="#fff" opacity="${o.t==='pop'?.7:.35}"/>`}
-  else{const c=o.t==='rainbow'?['#ff3d6e','#ffd23f','#ffffff'][k%3]:o.col;tp+=`<rect x="${(x-6.5).toFixed(1)}" y="${(yy-6.5).toFixed(1)}" width="13" height="13" rx="3.5" fill="${c}" opacity=".85" transform="rotate(${Math.round(R()*50-25)} ${x.toFixed(1)} ${yy.toFixed(1)})"/><rect x="${(x-4).toFixed(1)}" y="${(yy-4.5).toFixed(1)}" width="5" height="2" rx="1" fill="#fff" opacity=".6" transform="rotate(-20 ${x.toFixed(1)} ${yy.toFixed(1)})"/>`}}}}
- const ice=[[94,118,30,-14],[134,112,32,12],[112,150,27,26],[146,168,25,-8],[86,172,24,8]].map(([x,y,s,a])=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="6" fill="url(#ic)" stroke="#fff" stroke-opacity=".55" transform="rotate(${a} ${x+s/2} ${y+s/2})"/>`).join('');
- const foam=S.fo?`<rect x="0" y="${T0}" width="240" height="${top-T0+14}" fill="#fbf3dd"/><path d="M0 ${top+12} Q30 ${top+20} 60 ${top+12} T120 ${top+13} T180 ${top+12} T240 ${top+14} V${top+24} H0Z" fill="#f3e6c2" opacity=".8"/>`:'';
- const drops=[[62,150,2.2],[70,190,1.6],[66,232,2.6],[176,140,1.8],[170,205,2.4],[164,250,1.5],[80,128,1.4],[160,118,1.7],[74,268,1.8],[168,282,2]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.25}" fill="#fff" opacity=".7"/><ellipse cx="${x+.4}" cy="${y+r*.5}" rx="${r*.7}" ry="${r*.45}" fill="#000" opacity=".08"/>`).join('');
- $('#cup').innerHTML=`<defs>${defs}</defs>
- <ellipse cx="${cx}" cy="${B0+12}" rx="74" ry="9" fill="#000" opacity=".28" filter="url(#sh)"/>
- <g transform="rotate(9 150 140)"><rect x="140" y="-6" width="18" height="300" fill="url(#st)"/><ellipse cx="149" cy="-6" rx="9" ry="3" fill="${dark('#ff3d6e',.45)}"/></g>
- <g clip-path="url(#cc)">
-  <rect x="0" y="${T0}" width="240" height="${B0-T0+12}" fill="#f7f4ee" opacity=".35"/>
-  <rect x="0" y="${top}" width="240" height="${B0-top+12}" fill="url(#lq)" opacity="${b.k==='fruit'?.9:1}"/>
-  <ellipse cx="${cx}" cy="${top}" rx="${rx(top)}" ry="9" fill="${S.fo?'#fbf3dd':shade(b.k==='matcha'?f.col:base,.35)}"/>
-  ${ice}${tp}${foam}
-  <g transform="rotate(9 150 140)" opacity="${b.k==='fruit'?.35:.12}"><rect x="140" y="-6" width="18" height="300" fill="url(#st)"/></g>
-  <path d="${body}" fill="url(#gw)"/>${drops}
- </g>
- <path d="${body}" fill="none" stroke="#c9c4bb" stroke-opacity=".9" stroke-width="1.4"/>
- <ellipse cx="${cx}" cy="${B0}" rx="${RB}" ry="10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
- <ellipse cx="${cx}" cy="${T0}" rx="${RT}" ry="14" fill="url(#fm)" stroke="#d7d2c8" stroke-width="1.5"/>
- <ellipse cx="${cx}" cy="${T0}" rx="${RT-8}" ry="10" fill="none" stroke="#fff" stroke-opacity=".9"/>
- <text x="${cx}" y="${T0+3.5}" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="9" font-weight="800" fill="#c7a200" opacity=".85" transform="scale(1 .62) translate(0 ${T0*.61})">BOBA SHOP</text>
- <path d="M${cx-RT} ${T0} a${RT} 14 0 0 0 ${RT*2} 0" fill="none" stroke="#bdb7ad" stroke-width="3"/>
- <g transform="rotate(9 150 140)"><rect x="140" y="-30" width="18" height="${T0+34}" fill="url(#st)"/><ellipse cx="149" cy="-30" rx="9" ry="3.2" fill="${dark('#ff3d6e',.5)}"/><rect x="143" y="-30" width="3" height="${T0+34}" fill="#fff" opacity=".35"/></g>`;
- $('#dn').textContent=b.k==='matcha'?`${nm(f)} ${{hy:'լատե',ru:'латте',en:'latte'}[L]}`:`${nm(f)} ${nm(b).toLowerCase()}`;
+ if(b.k==='matcha')return{s:[f.col,f.col,shade(f.col,.5),'#f1e9da'].map(rgb),op:1,milk:true,fruit:false,tiger:false};
+ const pearl=S.t.some(c=>{const o=B.tops.find(x=>x.c===c);return o&&o.t==='pearl'});
+ if(b.k==='milk'){const base=hex(mixc(rgb(f.col),[242,190,148],.62));return{s:[shade(base,.24),shade(base,.15),shade(base,.05),dark(base,.05)].map(rgb),op:1,milk:true,fruit:false,tiger:pearl&&f.c==='5012'||pearl&&['5013','5018','5014'].includes(f.c)}}
+ const base=shade(f.col,.04);
+ return{s:[shade(base,.32),shade(base,.12),base,dark(base,.12)].map(rgb),op:.96,milk:false,fruit:true,tiger:false};
 }
+const C={built:false,L:B0,Lt:B0,col:null,colT:null,op:1,tilt:0,tiltT:0,sl:0,slv:0,A:0,t:0,
+ pour:0,pourCol:[255,255,255],foam:0,foamT:0,lid:0,lidT:0,straw:0,strawT:0,sip:false,sipF:0,parts:[],clouds:[],bubs:[],drops:[],ice:[],sp:[],seq:null,idle:0,run:false,ready:0};
+function buildCup(){
+ const svg=$('#cup');svg.innerHTML='';
+ const d=el('defs',{},svg);
+ d.innerHTML=`<clipPath id="cc"><path d="${BODY}"/></clipPath>
+ <clipPath id="scl"><rect x="141" y="-60" width="16" height="360" rx="7"/></clipPath>
+ <linearGradient id="lq" gradientUnits="userSpaceOnUse" x1="0" y1="${FULL}" x2="0" y2="${B0}"><stop offset="0"/><stop offset=".38"/><stop offset=".64"/><stop offset="1"/></linearGradient>
+ <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".1" stop-color="#fff" stop-opacity=".6"/><stop offset=".17" stop-color="#fff" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".84" stop-color="#fff" stop-opacity=".4"/><stop offset=".9" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+ <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#9a8f86" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#8c8279" stop-opacity=".55"/></linearGradient>
+ <radialGradient id="fm" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#ece8df" stop-opacity=".75"/></radialGradient>
+ <linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="bl4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="bl1" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation=".55"/></filter>
+ <filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35 .06" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .32  0 0 0 0 .19  0 0 0 0 .09  0 0 0 -1.25 .66" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in"/></filter>
+ <filter id="ftex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 .86  0 0 0 0 .74  0 0 0 0 .52  0 0 0 -1.2 .5" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in"/></filter>
+ <radialGradient id="tgP" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#4a2514"/><stop offset=".3" stop-color="#26110a"/><stop offset=".78" stop-color="#120705"/><stop offset="1" stop-color="#090302"/></radialGradient>
+ <linearGradient id="btm" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="330"><stop offset="0" stop-color="#4a2612" stop-opacity="0"/><stop offset=".55" stop-color="#4a2612" stop-opacity=".45"/><stop offset="1" stop-color="#2a1309" stop-opacity=".8"/></linearGradient>
+ <radialGradient id="wd" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#f3e6cf"/><stop offset=".7" stop-color="#e6d2ae"/><stop offset=".84" stop-color="#cfae7c"/><stop offset=".9" stop-color="#93693a"/><stop offset="1" stop-color="#6e4a27"/></radialGradient>
+ <filter id="bl8" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+ <linearGradient id="tgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f1603"/><stop offset=".55" stop-color="#6d2507" stop-opacity=".95"/><stop offset="1" stop-color="#8a3a10" stop-opacity=".6"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>`+
+ B.tops.map(o=>`<radialGradient id="tg${o.c}" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="${shade(o.col,.5)}"/><stop offset=".5" stop-color="${o.col}"/><stop offset=".88" stop-color="${dark(o.col,.16)}"/><stop offset="1" stop-color="${dark(o.col,.34)}"/></radialGradient>`).join('');
+ el('ellipse',{cx:CX,cy:B0+15,rx:100,ry:17,fill:'#6e4a27'},svg);el('rect',{x:CX-100,y:B0+5,width:200,height:10,fill:'#8a6236'},svg);el('ellipse',{cx:CX,cy:B0+5,rx:100,ry:17,fill:'url(#wd)'},svg);C.glow=null;
+ C.shadow=el('ellipse',{cx:CX,cy:B0+5,rx:68,ry:9,fill:'#3a2210',opacity:.4,filter:'url(#sh)'},svg);
+ C.g=el('g',{},svg);
+ const cl=el('g',{'clip-path':'url(#cc)'},C.g);
+ el('rect',{x:0,y:T0,width:240,height:B0-T0+14,fill:'#f7f4ee',opacity:.22},cl);
+ C.liq=el('path',{fill:'url(#lq)'},cl);
+ C.tex=el('path',{fill:'#000',filter:'url(#tex)'},cl);C.btm=el('path',{fill:'url(#btm)',opacity:0},cl);C.texL=[];
+ C.tig=el('g',{filter:'url(#bl1)'},cl);C.tigL=[];
+ C.cl=el('g',{filter:'url(#bl4)'},cl);
+ C.iceG=el('g',{},cl);
+ C.bubG=el('g',{},cl);
+ C.tpG=el('g',{},cl);
+ C.veil=el('path',{fill:'url(#lq)'},cl);
+ C.surf=el('path',{fill:'none','stroke-width':2.4,'stroke-linecap':'round',opacity:.8},cl);
+ C.foamG=el('path',{fill:'#f8ecd0'},cl);C.foamTx=el('path',{fill:'#000',filter:'url(#ftex)'},cl);
+ C.foamL=el('path',{fill:'none',stroke:'#efdfb3','stroke-width':3,opacity:.9},cl);
+ C.sIn=el('g',{},cl);
+ el('path',{d:BODY,fill:'url(#gw)'},cl);
+ C.drG=el('g',{},cl);
+ C.pourP=el('path',{opacity:0},C.g);
+ C.spG=el('g',{},C.g);
+ el('path',{d:BODY,fill:'none',stroke:'#c9c4bb','stroke-opacity':.9,'stroke-width':1.4},C.g);
+ el('ellipse',{cx:CX,cy:B0,rx:RB,ry:10,fill:'none',stroke:'#fff','stroke-opacity':.6,'stroke-width':2},C.g);
+ el('ellipse',{cx:CX,cy:T0,rx:RT,ry:14,fill:'none',stroke:'#e9e5df','stroke-width':4},C.g);el('ellipse',{cx:CX,cy:T0,rx:RT,ry:14,fill:'none',stroke:'#b9b2a8','stroke-width':1},C.g);
+ C.lidG=el('g',{display:'none'},C.g);
+ el('ellipse',{cx:CX,cy:T0,rx:RT,ry:14,fill:'url(#fm)',stroke:'#d7d2c8','stroke-width':1.5},C.lidG);
+ el('ellipse',{cx:CX,cy:T0,rx:RT-8,ry:10,fill:'none',stroke:'#fff','stroke-opacity':.9},C.lidG);
+ const tx=el('text',{x:CX,y:T0+3.5,'text-anchor':'middle','font-family':'Unbounded,sans-serif','font-size':9,'font-weight':800,fill:'#c7a200',opacity:.85,transform:`translate(0 ${T0*.38}) scale(1 .62)`},C.lidG);tx.textContent='BOBA SHOP';
+ C.domeP=el('g',{},C.g);C.dp=[];
+ C.domeG=el('g',{display:'none'},C.g);el('path',{d:`M${CX-RT+2} ${T0} Q${CX} ${T0-112} ${CX+RT-2} ${T0}`,fill:'#fff','fill-opacity':.16,stroke:'#fff','stroke-opacity':.85,'stroke-width':2.2},C.domeG);el('path',{d:`M${CX-RT+18} ${T0-14} Q${CX-30} ${T0-62} ${CX+6} ${T0-50}`,fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round',opacity:.7},C.domeG);el('ellipse',{cx:CX,cy:T0,rx:RT,ry:6,fill:'none',stroke:'#d7d2c8','stroke-width':3},C.domeG);
+ C.stG=el('g',{},C.g);
+ const sr=el('g',{transform:'rotate(9 150 140)'},C.stG);
+ el('rect',{x:141,y:-34,width:16,height:330,rx:7,fill:'url(#st)'},sr);
+ C.sFill=el('rect',{x:143,y:296,width:12,height:0,'clip-path':'url(#scl)'},sr);
+ C.sPG=el('g',{'clip-path':'url(#scl)'},sr);
+ el('rect',{x:141,y:-34,width:16,height:330,rx:7,fill:'none',stroke:'#9c938a','stroke-opacity':.6,'stroke-width':.8},sr);el('rect',{x:143.5,y:-34,width:2.2,height:330,fill:'#fff',opacity:.8},sr);
+ el('ellipse',{cx:149,cy:-34,rx:8,ry:2.8,fill:'#e8e4de',stroke:'#a9a097','stroke-width':.8},sr);
+ for(let i=0;i<14;i++)C.drops.push({x:0,y:0,r:0,vy:0,e:el('ellipse',{fill:'#fff',opacity:.75},C.drG),s:el('ellipse',{fill:'#000',opacity:.07},C.drG)});
+ C.drops.forEach(resetDrop);C.drops.forEach(d=>d.y=T0+20+Math.random()*(B0-T0-30));
+ [[-30,6,30,-14],[12,0,32,12],[-6,34,27,26],[24,50,25,-8],[-36,54,24,8]].forEach(([dx,dy,s,a],i)=>{const g=el('g',{},C.iceG);el('rect',{x:-s/2,y:-s/2,width:s,height:s,rx:6,fill:'url(#ic)',stroke:'#fff','stroke-opacity':.6},g);el('path',{d:`M${-s/2+5} ${-s/2+6} l${s*.45} 0`,stroke:'#fff','stroke-width':2,'stroke-linecap':'round',opacity:.8},g);C.ice.push({dx,dy,a,g,ph:i*1.3})});
+ for(let i=0;i<12;i++)C.bubs.push({x:0,y:B0,r:1,v:0,e:el('circle',{fill:'#fff'},C.bubG)});
+ C.bubs.forEach(b=>{resetBub(b);b.y=FULL+Math.random()*(B0-FULL)});
+ C.built=true;
+}
+function resetDrop(d){const left=Math.random()<.5;d.x=left?CX-RT+12+Math.random()*16:CX+RT-30+Math.random()*16;d.y=T0+16+Math.random()*40;d.r=1.3+Math.random()*1.6;d.vy=Math.random()<.4?4+Math.random()*10:0}
+function resetBub(b){b.x=CX-50+Math.random()*100;b.y=B0-8-Math.random()*20;b.r=.8+Math.random()*1.8;b.v=14+Math.random()*24}
+function slots(tops){const R=rnd(11+tops.length*7);const out=[];let k=0;const rows=tops.some(o=>o.t==='pearl')?5:4;for(let row=0;row<rows;row++){const y=B0-9-row*13.6,w=rxAt(y)-9;for(let x=CX-w+(row%2?8:0)+R()*4;x<CX+w;x+=16.5+R()*3)out.push({x,y:y+(R()-.5)*4,o:tops[k++%tops.length],rot:R()*50-25})}return out}
+function mkPart(o,par){const g=el('g',{},par||C.tpG);
+ if(o.t==='pearl'){const s=.9+Math.random()*.22,a=.82+Math.random()*.3;el('ellipse',{rx:8.4*s*a,ry:8.4*s/a*.92,fill:'url(#tgP)',transform:`rotate(${Math.random()*180|0})`},g);el('ellipse',{rx:8.4*s*a-.7,ry:8.4*s/a*.92-.7,fill:'none',stroke:'#5e3119','stroke-opacity':.5,'stroke-width':.9},g);el('ellipse',{cx:-2.8*s,cy:-3.2*s,rx:2.3*s,ry:1.15*s,fill:'#fff',opacity:.7,transform:'rotate(-28)'},g);el('ellipse',{cx:2.4*s,cy:3.4*s,rx:3*s,ry:1.1*s,fill:'#6b3a1c',opacity:.5},g)}
+ else if(o.t==='pop'){const s=.92+Math.random()*.16,r=7.5*s;el('circle',{r,fill:`url(#tg${o.c})`,opacity:.97},g);el('circle',{r:r*.5,cx:1,cy:1.6,fill:shade(o.col,.4),opacity:.5},g);el('ellipse',{cx:-2.6*s,cy:-3*s,rx:2.4*s,ry:1.4*s,fill:'#fff',opacity:.9,transform:'rotate(-25)'},g);el('circle',{r:r-.5,fill:'none',stroke:dark(o.col,.28),'stroke-opacity':.55,'stroke-width':.8},g)}
+ else{const c=o.t==='rainbow'?['#ff3d6e','#ffd23f','#ffffff','#7cc242'][Math.floor(Math.random()*4)]:o.col;el('rect',{x:-6.5,y:-6.5,width:13,height:13,rx:3.5,fill:c,opacity:.86},g);el('rect',{x:-4,y:-4.5,width:5,height:2,rx:1,fill:'#fff',opacity:.6},g)}
+ return g}
+function setTops(){
+ const tops=S.t.map(c=>B.tops.find(x=>x.c===c)).filter(Boolean);
+ const pops=tops.filter(o=>o.t==='pop'),rest=tops.filter(o=>o.t!=='pop');
+ const sl=rest.length?slots(rest):(pops.length?slots(pops):[]);
+ if(pops.length&&rest.length){const R=rnd(5);for(let i=0;i<22;i++){const y=FULL+12+Math.pow(R(),1.6)*120,w=rxAt(y)-8;sl.push({x:CX+(R()*2-1)*w,y,o:pops[i%pops.length],rot:0,sc:.78,wall:1})}}
+ C.dp.forEach(d=>d.g.remove());C.dp=[];
+ if(pops.length){let k=0;const R=rnd(9);for(let row=0;row<4;row++){const y=T0+9-row*8.5;for(let x=CX-RT+12;x<CX+RT-10;x+=12.6){const dx=(x-CX)/(RT-4),h=24*(1-dx*dx)+3;if(T0+9-y>h)continue;const o=pops[k++%pops.length],g=mkPart(o,C.domeP);C.dp.push({x:x+(R()-.5)*3+(row%2?6:0),y:y+(R()-.5)*3,g,d:.15+R()*.55})}}}
+ const pool={};C.parts.forEach(p=>{if(!p.out)(pool[p.o.c]=pool[p.o.c]||[]).push(p)});
+ const keep=[];let delay=0;
+ sl.forEach(s=>{const q=pool[s.o.c];let p=q&&q.shift();
+  if(!p){p={o:s.o,x:CX-60+Math.random()*120,y:-40-Math.random()*90,vx:0,vy:0,g:mkPart(s.o),wet:false,dl:delay,ph:Math.random()*6};delay+=.025}
+  p.tx=s.x;p.ty=s.y;p.rot=s.rot;p.sc=s.sc||1;if(s.wall){p.g.setAttribute('filter','url(#bl1)');p.g.style.opacity=.78}keep.push(p)});
+ Object.values(pool).flat().forEach(p=>{p.out=1});
+ C.parts=keep.concat(C.parts.filter(p=>p.out));
+}
+function mkTiger(){const R=rnd(23);for(let i=0;i<10;i++){const x0=CX-66+R()*132,len=70+R()*150,w=5+R()*8,ph=R()*6;let l='',r='';for(let y=0;y<=len;y+=6){const k=y/len,ww=w*(1-.55*k)*Math.min(1,.3+k*6)+(k>.9?w*.7*Math.sin((k-.9)/.1*Math.PI):0)+Math.sin(y*.11+ph)*.8,xx=x0+Math.sin(y*.045+ph)*4+(R()-.5)*.6;l+=`${l?'L':'M'}${(xx-ww/2).toFixed(1)} ${y} `;r=`L${(xx+ww/2).toFixed(1)} ${y} `+r}
+ const e=el('path',{d:l+r+'Z',fill:'url(#tgr)',opacity:.7+R()*.3},C.tig);C.tigL.push({e,y0:2+R()*55,gr:0,st:C.t+.6+i*.08,dl:i*.08})}}
+function surfY(x){return C.L+(x-CX)*Math.tan(C.sl)+C.A*Math.sin(x*.085+C.t*5)+.9*Math.sin(x*.045-C.t*1.6)}
+function splash(x,col){for(let i=0;i<5;i++)C.sp.push({x,y:surfY(x),vx:(Math.random()-.5)*60,vy:-40-Math.random()*60,r:1.2+Math.random()*1.6,life:.5,col,e:el('circle',{fill:col},C.spG)});C.A=Math.min(4,C.A+.6)}
+function cloud(col){for(let i=0;i<6;i++)C.clouds.push({x:CX-40+Math.random()*80,y:C.L+4,vy:12+Math.random()*30,r:8+Math.random()*8,life:0,max:1.6+Math.random(),e:el('ellipse',{fill:col},C.cl)})}
+function seq(full){
+ C.seq={t:0,full,poured:false};C.idle=0;C.ready=0;$('#dn').classList.remove('ok');
+}
+function tick(dt){
+ C.t+=dt;const P=palette();
+ if(!C.col){C.col=P.s.map(x=>x.slice())}
+ const fresh=JSON.stringify(P.s)!==JSON.stringify(C.colT);
+ if(fresh){C.colT=P.s;C.pourCol=P.s[1]}
+ // sequence: open lid -> pour -> toppings -> foam -> seal -> straw
+ const q=C.seq;
+ if(q){q.t+=dt;
+  C.lidT=0;C.strawT=0;
+  if(q.t>.35){C.pour=Math.min(1,C.pour+dt*5);C.Lt=FULL+(S.fo?30:0);if(!q.poured){q.poured=true;if(P.milk)cloud(hex(mixc(P.s[0],[255,255,255],.5)))}}
+  if(q.t>(q.full?1.6:1.0))C.pour=Math.max(0,C.pour-dt*4);
+  C.foamT=S.fo&&q.t>1.3?36:0;
+  if(q.t>(q.full?2.6:1.9)){C.seq=null;C.lidT=1;C.sealAt=C.t}
+ }else{C.pour=Math.max(0,C.pour-dt*4)}
+ if(C.lidT&&C.lid>.98&&C.t-C.sealAt>.35)C.strawT=1;
+ // colours
+ const k=1-Math.pow(.02,dt*(C.pour>0?1.4:3));
+ C.col=C.col.map((c,i)=>mixc(c,C.colT[i],k));C.op+=(P.op-C.op)*k;
+ // level
+ if(C.sip&&C.straw>.95){C.Lt=Math.min(B0-70,C.L+dt*26);C.sipF=Math.min(1,C.sipF+dt*3)}else C.sipF=Math.max(0,C.sipF-dt*2.5);
+ const dl=C.Lt-C.L;C.L+=Math.sign(dl)*Math.min(Math.abs(dl),dt*(C.pour>0?140:60));
+ // tilt & slosh
+ C.tilt+=(C.tiltT-C.tilt)*Math.min(1,dt*6);
+ const tgt=-C.tilt*Math.PI/180*.9;C.slv+=(-(C.sl-tgt)*40-C.slv*4)*dt;C.sl+=C.slv*dt;
+ C.A=Math.max(.35,C.A*Math.pow(.25,dt))+(C.pour>.3?.9*dt*10:0);C.A=Math.min(C.A,4.5);
+ C.lid+=(C.lidT-C.lid)*Math.min(1,dt*7);
+ C.straw+=(C.strawT-C.straw)*Math.min(1,dt*(C.strawT?5:9));
+ C.foam+=(C.foamT-C.foam)*Math.min(1,dt*3);
+ // idle refill after sip
+ if(!C.sip&&!C.seq&&C.L>FULL+(S.fo?30:0)+6&&C.straw>.9){C.idle+=dt;if(C.idle>2.2){seq(false);C.idle=0}}else if(C.sip)C.idle=0;
+ if(!C.seq&&C.straw>.97&&!C.ready){C.ready=1;$('#dn').classList.add('ok')}
+ render(P,dt);
+}
+function render(P,dt){
+ const s=C.col.map(hex);
+ const st=$('#lq').children;for(let i=0;i<4;i++){st[i].setAttribute('stop-color',s[i])}
+ $('#lq').setAttribute('y1',C.L);
+ C.g.setAttribute('transform',`rotate(${C.tilt.toFixed(2)} ${CX} ${B0})`);
+ C.shadow.setAttribute('cx',CX+C.tilt*1.4);
+  let d=`M-10 ${surfY(-10).toFixed(1)}`;for(let x=-4;x<=250;x+=7)d+=` L${x} ${surfY(x).toFixed(1)}`;
+ C.liq.setAttribute('d',d+' L250 400 L-10 400Z');C.liq.setAttribute('opacity',C.L<B0-1?C.op:0);
+ let m=`M${CX-rxAt(C.L)} ${surfY(CX-rxAt(C.L)).toFixed(1)}`;for(let x=CX-rxAt(C.L)+6;x<CX+rxAt(C.L);x+=6)m+=` L${x.toFixed(1)} ${surfY(x).toFixed(1)}`;
+ C.surf.setAttribute('d',m);C.surf.setAttribute('stroke',hex(mixc(C.col[0],[255,255,255],.45)));C.surf.setAttribute('opacity',C.L<B0-4?.85:0);
+ // foam
+ if(C.foam>.5){const ft=C.foam;let f=`M-10 ${(surfY(-10)-ft).toFixed(1)}`;for(let x=-4;x<=250;x+=8)f+=` L${x} ${(surfY(x)-ft+1.6*Math.sin(x*.2+C.t)).toFixed(1)}`;let b='';for(let x=250;x>=-10;x-=8)b+=` L${x} ${(surfY(x)+2+2.5*Math.sin(x*.13+1)).toFixed(1)}`;C.foamG.setAttribute('d',f+b+'Z');C.foamTx.setAttribute('d',f+b+'Z');C.foamTx.setAttribute('opacity',.8);let fl=`M-10 ${surfY(-10)+2}`;for(let x=-4;x<=250;x+=8)fl+=` L${x} ${(surfY(x)+2+2.5*Math.sin(x*.13+1)).toFixed(1)}`;C.foamL.setAttribute('d',fl);C.foamG.setAttribute('opacity',1);C.foamL.setAttribute('opacity',.9)}else{C.foamG.setAttribute('opacity',0);C.foamL.setAttribute('opacity',0);C.foamTx.setAttribute('opacity',0)}
+ // ice
+ C.ice.forEach(c=>{const y=Math.max(C.L+c.dy-(C.foam*.6),C.L-6)+Math.sin(C.t*1.4+c.ph)*1.5,x=CX+c.dx+Math.sin(C.t*.9+c.ph)*1.2;const vis=C.L<B0-60&&P.fruit;c.g.setAttribute('transform',`translate(${x.toFixed(1)} ${Math.min(y,B0-70).toFixed(1)}) rotate(${(c.a+Math.sin(C.t+c.ph)*4).toFixed(1)})`);c.g.setAttribute('opacity',vis?(P.milk?.3:1):0)});
+ // bubbles
+ C.bubs.forEach((b,i)=>{const on=i<(P.fruit?12:0)&&C.L<B0-30;b.y-=b.v*dt;b.x+=Math.sin(C.t*3+i)*.15;if(b.y<surfY(b.x)+2)resetBub(b);b.e.setAttribute('cx',b.x.toFixed(1));b.e.setAttribute('cy',b.y.toFixed(1));b.e.setAttribute('r',b.r);b.e.setAttribute('opacity',on?(P.fruit?.55:.3):0)});
+ // clouds
+ C.clouds=C.clouds.filter(c=>{c.life+=dt;c.y+=c.vy*dt;c.vy*=.98;const a=c.life/c.max;if(a>=1){c.e.remove();return false}c.e.setAttribute('cx',c.x);c.e.setAttribute('cy',c.y.toFixed(1));c.e.setAttribute('rx',(c.r*(1+a*2.5)).toFixed(1));c.e.setAttribute('ry',(c.r*(.7+a*1.6)).toFixed(1));c.e.setAttribute('opacity',(.5*(1-a)).toFixed(2));return true});
+ // pour stream
+ if(C.pour>.02){const w=7*C.pour,sx=CX-14,top=-60,bot=surfY(sx);let p=`M${sx-w} ${top}`;for(let y=top;y<=bot;y+=10)p+=` L${(sx-w*.8+Math.sin(y*.15+C.t*20)*.8).toFixed(1)} ${y.toFixed(1)}`;p+=` L${sx+w*.8} ${bot}`;for(let y=bot;y>=top;y-=10)p+=` L${(sx+w*.8+Math.sin(y*.15+C.t*20)*.8).toFixed(1)} ${y.toFixed(1)}`;C.pourP.setAttribute('d',p+'Z');C.pourP.setAttribute('fill',hex(C.pourCol));C.pourP.setAttribute('opacity',.92);if(Math.random()<dt*14)splash(sx+(Math.random()-.5)*10,hex(C.pourCol))}else C.pourP.setAttribute('opacity',0);
+ // splash drops
+ C.sp=C.sp.filter(p=>{p.life-=dt;p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<=0||p.y>surfY(p.x)+3){p.e.remove();return false}p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1));p.e.setAttribute('r',p.r);return true});
+ // toppings physics
+ C.parts=C.parts.filter(p=>{
+  if(p.out){p.out-=dt*3;if(p.out<=0){p.g.remove();return false}p.g.setAttribute('opacity',p.out.toFixed(2));p.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${p.out.toFixed(2)})`);return true}
+  if(p.dl>0){p.dl-=dt;p.g.setAttribute('opacity',0);return true}
+  p.g.setAttribute('opacity',1);
+  const sy=surfY(p.x);
+  if(p.y<sy-2&&!p.wet){p.vy+=900*dt;p.vx+=(p.tx-p.x)*1.2*dt}
+  else{if(!p.wet&&C.L<B0-5){p.wet=true;splash(p.x,hex(C.col[0]));p.vy*=.35}
+   const ty=p.ty+(p.o.t==='pop'?Math.sin(C.t*2+p.ph)*.9:0);
+   p.vx+=(p.tx-p.x)*14*dt;p.vy+=((ty-p.y)*14+60)*dt;const f=Math.pow(.04,dt);p.vx*=f;p.vy*=f}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>p.ty+3){p.y=p.ty+3;p.vy*=-.3}
+  p.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.rot.toFixed(0)}) scale(${p.sc||1})`);return true});
+ // dome pops
+ const lo=(1-C.lid)*-46;C.domeG.setAttribute('transform',`translate(0 ${lo.toFixed(1)})`);C.domeG.setAttribute('opacity',C.dp.length?C.lid.toFixed(2):0);
+ C.dp.forEach(dp=>{const k=back((C.lid-dp.d)/.3);dp.g.setAttribute('transform',`translate(${dp.x.toFixed(1)} ${(dp.y+lo).toFixed(1)}) scale(${(k*.9).toFixed(2)})`);dp.g.setAttribute('opacity',k>0?1:0)});
+ // milk texture
+ C.tex.setAttribute('d',C.liq.getAttribute('d'));C.tex.setAttribute('opacity',C.L<B0-10?(P.fruit?.1:.16):0);const hp=S.t.some(c=>(B.tops.find(x=>x.c===c)||{}).t==='pearl')&&!P.fruit;C.btmO=(C.btmO||0)+((hp?1:0)-(C.btmO||0))*Math.min(1,dt*2);C.btm.setAttribute('d',C.liq.getAttribute('d'));C.btm.setAttribute('opacity',(C.btmO*.85).toFixed(2));
+ // tiger stripes
+ if(P.tiger&&!C.tigL.length)mkTiger();if(!P.tiger&&C.tigL.length){C.tigL.forEach(s=>s.e.remove());C.tigL=[]}
+ C.tigL.forEach(s=>{s.gr=Math.min(1,s.gr+dt*(C.seq?0:.7)*(C.t>s.st?1:0));if(C.seq)s.st=C.t+.4+s.dl;const top=C.L+s.y0;s.e.setAttribute('transform',`translate(0 ${top.toFixed(1)}) scale(1 ${ease(s.gr).toFixed(3)})`)});
+ // veil over toppings
+ C.veil.setAttribute('d',C.liq.getAttribute('d'));C.veil.setAttribute('opacity',C.L<B0-1?(P.fruit?.08:.1):0);
+ // condensation drops
+ C.drops.forEach(dp=>{dp.y+=dp.vy*dt;if(dp.y>B0-6)resetDrop(dp);dp.e.setAttribute('cx',dp.x.toFixed(1));dp.e.setAttribute('cy',dp.y.toFixed(1));dp.e.setAttribute('rx',dp.r);dp.e.setAttribute('ry',(dp.r*1.3).toFixed(2));dp.s.setAttribute('cx',(dp.x+.4).toFixed(1));dp.s.setAttribute('cy',(dp.y+dp.r*.6).toFixed(1));dp.s.setAttribute('rx',(dp.r*.7).toFixed(2));dp.s.setAttribute('ry',(dp.r*.45).toFixed(2))});
+ // lid & straw
+ C.lidG.setAttribute('transform',`translate(0 ${((1-C.lid)*-46).toFixed(1)})`);C.lidG.setAttribute('opacity',C.lid.toFixed(2));
+ const sv=back(C.straw);C.stG.setAttribute('transform',`translate(${((1-C.straw)*-8).toFixed(1)} ${((1-sv)*-230).toFixed(1)})`);C.stG.setAttribute('opacity',Math.min(1,C.straw*3).toFixed(2));
+ const fh=C.sipF*330;C.sFill.setAttribute('y',(296-fh).toFixed(1));C.sFill.setAttribute('height',fh.toFixed(1));C.sFill.setAttribute('fill',hex(C.col[1]));C.sFill.setAttribute('opacity',.9);
+ if(C.sip&&C.sipF>.5&&S.t.length&&Math.random()<dt*2.2){const o=B.tops.find(x=>x.c===S.t[Math.floor(Math.random()*S.t.length)]);if(o){const g=el('circle',{cx:149,cy:300,r:6.2,fill:o.t==='pearl'||o.t==='pop'?`url(#tg${o.c})`:o.col},C.sPG);(function up(g,y){const f=()=>{y-=dt*260;g.setAttribute('cy',y);if(y>-40)requestAnimationFrame(f);else g.remove()};f()})(g,300)}}
+ }
+let last=0,vis=false;
+function loop(ts){if(!vis){C.run=false;return}const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;tick(dt);requestAnimationFrame(loop)}
+function start(){if(!C.run){C.run=true;last=0;requestAnimationFrame(loop)}}
+function cup(){if(!C.built)buildCup();setTops();if(C.started)seq(false);
+ $('#dn').textContent=drinkName();
+ const glow=palette().s[1];$('.cupw').style.setProperty('--g',hex(mixc(glow,[255,255,255],.35)));
+}
+function drinkName(){const b=B.bases[S.b],f=b.flavors[S.f];return b.k==='matcha'?`${nm(f)} ${{hy:'լատե',ru:'латте',en:'latte'}[L]}`:`${nm(f)} ${nm(b).toLowerCase()}`}
+new IntersectionObserver(es=>{es.forEach(e=>{vis=e.isIntersecting;if(vis){if(!C.started){C.started=true;C.L=B0;C.parts.forEach(p=>{if(p.dl!=null)p.dl+=1.1});seq(true)}start()}})},{threshold:.15}).observe($('#cup'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vis=false;else{const r=$('#cup').getBoundingClientRect();vis=r.bottom>0&&r.top<innerHeight;start()}});
+const cw=$('.cupw');
+cw.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cw.getBoundingClientRect();C.tiltT=((e.clientX-r.left)/r.width-.5)*12});
+cw.addEventListener('pointerleave',()=>{C.tiltT=0;C.sip=false});
+const sipOn=e=>{C.sip=true},sipOff=()=>{C.sip=false};
+$('#cup').addEventListener('pointerdown',sipOn);addEventListener('pointerup',sipOff);addEventListener('pointercancel',sipOff);
+$('#cup').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)C.tiltT=Math.max(-10,Math.min(10,e.gamma/3))});
+// share
+function shareURL(){const b=B.bases[S.b],f=b.flavors[S.f];return location.origin+location.pathname+'#drink='+[f.c,S.t.join('_')||'0',S.fo?1:0].join('-')}
+function readHash(){const m=location.hash.match(/drink=([\w]+)-([\w]+)-([01])/);if(!m)return false;let ok=false;B.bases.forEach((b,i)=>b.flavors.forEach((f,j)=>{if(f.c===m[1]){S.b=i;S.f=j;ok=true}}));if(!ok)return false;S.t=m[2]==='0'?[]:m[2].split('_').filter(c=>B.tops.some(x=>x.c===c)).slice(0,2);S.fo=m[3]==='1'&&!!B.foam;return true}
+if(readHash())setTimeout(()=>document.getElementById('builder').scrollIntoView({behavior:'smooth'}),400);
+async function cardBlob(){
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const P=palette(),gc=hex(mixc(P.s[1],[255,255,255],.55));
+ const gr=x.createRadialGradient(W/2,560,60,W/2,560,760);gr.addColorStop(0,gc);gr.addColorStop(1,'#FED104');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.fillStyle='#24130a';x.font='800 34px Unbounded, "Noto Sans Armenian", sans-serif';x.textAlign='center';x.fillText('BOBA SHOP',W/2,92);
+ const clone=$('#cup').cloneNode(true);clone.setAttribute('width',600);clone.setAttribute('height',975);clone.setAttribute('xmlns',NS);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
+ const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});x.drawImage(im,W/2-300,130,600,975);URL.revokeObjectURL(url);
+ x.font='800 54px Unbounded, "Noto Sans Armenian", sans-serif';x.fillText(drinkName(),W/2,1170,W-80);
+ const tops=S.t.map(c=>nm(B.tops.find(t=>t.c===c))).join(' + ');x.font='600 32px Manrope, "Noto Sans Armenian", sans-serif';if(tops)x.fillText(tops+(S.fo?' + '+nm(B.foam):''),W/2,1222,W-80);
+ x.font='800 34px Manrope, "Noto Sans Armenian", sans-serif';x.fillText('bobashoparm.com',W/2,1300);
+ return await new Promise(r=>cv.toBlob(r,'image/png'));
+}
+function shareBox(){
+ const u=shareURL(),t=I18.stxt.replace('{n}',drinkName()),enc=encodeURIComponent;
+ $('#shm').innerHTML=`<a href="https://wa.me/?text=${enc(t+' '+u)}" target="_blank" rel="noopener" class="wa">WhatsApp</a><a href="https://t.me/share/url?url=${enc(u)}&text=${enc(t)}" target="_blank" rel="noopener" class="tg">Telegram</a><a href="viber://forward?text=${enc(t+' '+u)}" class="vb">Viber</a><button type="button" data-a="copy">${I18.copy}</button><button type="button" data-a="img">${I18.img}</button>`;
+ $('#shm').classList.toggle('on');
+}
+$('#shb').addEventListener('click',async()=>{
+ const u=shareURL(),t=I18.stxt.replace('{n}',drinkName());
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{const b=await cardBlob();const f=new File([b],'boba-shop.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t+' '+u});return}await navigator.share({title:I18.mk,text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ shareBox();
+});
+$('#shm').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(shareURL());b.textContent=I18.copied}catch(_){prompt('',shareURL())}}
+ if(b.dataset.a==='img'){const bl=await cardBlob();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='boba-shop-drink.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+});
+$('#sipH').textContent=I18.sip;$('#shb').textContent=I18.share;$('#dn').dataset.ok=I18.ready;
 
 function out(){
  const b=B.bases[S.b],f=b.flavors[S.f];
@@ -383,7 +605,7 @@ function out(){
  const msg=T.msg+'\n'+items.map(x=>'• '+x[1]+' ('+x[0]+')').join('\n');
  $('#out').innerHTML=`<h3>${T.need}</h3><ul class="need">${items.map(([c,n])=>`<li><a href="${CAT}/#p-${c}">${E(n)}</a></li>`).join('')}</ul>
  <h3>${T.recipe}</h3><ol>${steps.map(s=>`<li>${E(s)}</li>`).join('')}</ol>
- <div class="cta"><a class="btn p" href="${CAT}/#add=${codes}">${T.add} →</a><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${T.ask}</a></div>`;
+ <div class="cta"><a class="btn p" href="${CAT}/#add=${codes}">${T.add} →</a><a class="btn g" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">${T.ask}</a></div><p class="morec"><a href="${CAT}/#c-recipes">${{hy:'Ավելի քան 30 պատրաստի բաղադրատոմս՝ Bubble Tea, լիմոնադներ, մաչա, սուրճ →',ru:'Более 30 готовых рецептов: Bubble Tea, лимонады, матча, кофе →',en:'30+ ready recipes: Bubble Tea, lemonades, matcha, coffee →'}[L]}</a></p>`;
 }
 function all(){ctl();cup();out()}
 $('#ctl').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
